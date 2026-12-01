@@ -1,0 +1,18 @@
+[
+  {
+    "source": "trips",
+    "mode": "offline",
+    "seconds": 18.19,
+    "turns": 0,
+    "validations": 1,
+    "spec_accepted": true
+  },
+  {
+    "source": "orders",
+    "mode": "offline",
+    "seconds": 7.05,
+    "turns": 0,
+    "validations": 1,
+    "spec_accepted": true
+  }
+]

@@ -1,0 +1,75 @@
+{
+  "source_name": "trips",
+  "format": "csv",
+  "columns": [
+    {
+      "name": "trip_id",
+      "type": "string",
+      "nullable": false
+    },
+    {
+      "name": "vendor",
+      "type": "string",
+      "nullable": false
+    },
+    {
+      "name": "pickup_datetime",
+      "type": "timestamp",
+      "nullable": false
+    },
+    {
+      "name": "dropoff_datetime",
+      "type": "timestamp",
+      "nullable": false
+    },
+    {
+      "name": "passenger_count",
+      "type": "long",
+      "nullable": false
+    },
+    {
+      "name": "trip_distance",
+      "type": "double",
+      "nullable": false
+    },
+    {
+      "name": "fare_amount",
+      "type": "double",
+      "nullable": false
+    },
+    {
+      "name": "payment_type",
+      "type": "string",
+      "nullable": false
+    }
+  ],
+  "derived": [
+    {
+      "name": "pickup_date",
+      "expr": "to_date(pickup_datetime)"
+    }
+  ],
+  "rules": [
+    {
+      "type": "range",
+      "column": "passenger_count",
+      "min": 0
+    },
+    {
+      "type": "range",
+      "column": "trip_distance",
+      "min": 0
+    },
+    {
+      "type": "range",
+      "column": "fare_amount",
+      "min": 0
+    }
+  ],
+  "partition_by": [
+    "pickup_date"
+  ],
+  "primary_key": [
+    "trip_id"
+  ]
+}

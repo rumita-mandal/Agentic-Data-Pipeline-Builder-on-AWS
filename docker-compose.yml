@@ -1,0 +1,8 @@
+# Local S3 for experiments with the s3a connector (not required for the tests or the demo).
+services:
+  localstack:
+    image: localstack/localstack:3
+    ports:
+      - "4566:4566"
+    environment:
+      SERVICES: s3

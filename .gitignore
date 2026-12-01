@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+out/
+spark-warehouse/
+metastore_db/
+derby.log
+.env
+.venv/
+.terraform/
+*.tfstate*
+.terraform.lock.hcl

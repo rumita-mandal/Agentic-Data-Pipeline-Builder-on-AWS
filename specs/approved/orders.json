@@ -1,0 +1,55 @@
+{
+  "source_name": "orders",
+  "format": "jsonl",
+  "columns": [
+    {
+      "name": "order_id",
+      "type": "string",
+      "nullable": false
+    },
+    {
+      "name": "customer_id",
+      "type": "string",
+      "nullable": false
+    },
+    {
+      "name": "order_ts",
+      "type": "timestamp",
+      "nullable": false
+    },
+    {
+      "name": "amount",
+      "type": "double",
+      "nullable": false
+    },
+    {
+      "name": "status",
+      "type": "string",
+      "nullable": false
+    },
+    {
+      "name": "country",
+      "type": "string",
+      "nullable": false
+    }
+  ],
+  "derived": [
+    {
+      "name": "order_date",
+      "expr": "to_date(order_ts)"
+    }
+  ],
+  "rules": [
+    {
+      "type": "range",
+      "column": "amount",
+      "min": 0
+    }
+  ],
+  "partition_by": [
+    "order_date"
+  ],
+  "primary_key": [
+    "order_id"
+  ]
+}
